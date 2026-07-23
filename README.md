@@ -36,11 +36,11 @@ pip install torch torchvision numpy
 |------|--------|-------------|
 | `at` | PGD-AT | Standard PGD adversarial training (Madry et al.) |
 | `at_te` | PGD-AT+TE | PGD with temporal ensembling |
-| `at_ze2` | PGD-AT+Relearning | PGD with our relearning method |
+| `at_relearning` | PGD-AT+Relearning | PGD with our relearning method |
 | `trades` | TRADES | TRADES (Zhang et al.) |
-| `trades_ze2` | TRADES+Relearning | TRADES with our relearning method |
+| `trades_relearning` | TRADES+Relearning | TRADES with our relearning method |
 | `mart` | MART | MART (Wang et al.) |
-| `mart_ze2` | MART+Relearning | MART with our relearning method |
+| `mart_relearning` | MART+Relearning | MART with our relearning method |
 
 ## Training
 
@@ -56,7 +56,7 @@ python main.py --loss-type at --dataset cifar10 --epochs 200
 python main.py --loss-type at_te --dataset cifar10 --epochs 200
 
 # PGD-AT+Relearning
-python main.py --loss-type at_ze2 --dataset cifar10 --epochs 200 \
+python main.py --loss-type at_relearning --dataset cifar10 --epochs 200 \
     --start-es 90 --end-es 150 --gamma 0.5 --reg-weight 30
 ```
 
@@ -67,7 +67,7 @@ python main.py --loss-type at_ze2 --dataset cifar10 --epochs 200 \
 python main.py --loss-type at --dataset cifar100 --epochs 200
 
 # PGD-AT+Relearning
-python main.py --loss-type at_ze2 --dataset cifar100 --epochs 200 \
+python main.py --loss-type at_relearning --dataset cifar100 --epochs 200 \
     --start-es 90 --end-es 150 --gamma 0.5 --reg-weight 30
 ```
 
@@ -78,7 +78,7 @@ python main.py --loss-type at_ze2 --dataset cifar100 --epochs 200 \
 python main.py --loss-type at --dataset svhn --epochs 200 --lr 0.01
 
 # PGD-AT+Relearning
-python main.py --loss-type at_ze2 --dataset svhn --epochs 200 --lr 0.01 \
+python main.py --loss-type at_relearning --dataset svhn --epochs 200 --lr 0.01 \
     --start-es 90 --end-es 150 --gamma 0.5 --reg-weight 30
 ```
 
@@ -89,7 +89,7 @@ python main.py --loss-type at_ze2 --dataset svhn --epochs 200 --lr 0.01 \
 Add `--wa 1` to any command to enable exponential model weight averaging for improved robustness:
 
 ```bash
-python main.py --loss-type at_ze2 --dataset cifar10 --epochs 200 \
+python main.py --loss-type at_relearning --dataset cifar10 --epochs 200 \
     --start-es 90 --end-es 150 --gamma 0.5 --reg-weight 30 --wa 1
 ```
 
@@ -97,7 +97,7 @@ python main.py --loss-type at_ze2 --dataset cifar10 --epochs 200 \
 
 | Argument | Default | Description |
 |----------|---------|-------------|
-| `--loss-type` | `at_ze2` | Training method (see table above) |
+| `--loss-type` | `at_relearning` | Training method (see table above) |
 | `--model` | `ResNet18` | Model architecture (`ResNet18` or `wrn-28-10-swish`) |
 | `--dataset` | `cifar10` | Dataset (`cifar10`, `cifar100`, `svhn`) |
 | `--epochs` | 200 | Number of training epochs |
@@ -113,7 +113,7 @@ python main.py --loss-type at_ze2 --dataset cifar10 --epochs 200 \
 | `--wa` | 0 | Enable weight averaging |
 | `--start-es` | 90 | Start epoch of relearning |
 | `--end-es` | 150 | End epoch of relearning ramp-up |
-| `--gamma` | 0.5 | Merging weight for ZE2 soft labels |
+| `--gamma` | 0.5 | Merging weight for Relearning soft labels |
 | `--reg-weight` | 30 | Weight for relearning consistency loss |
 | `--model-dir` | `./model-cifar-...` | Directory for saving checkpoints |
 | `--save-freq` | 1 | Checkpoint save frequency (epochs) |

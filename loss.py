@@ -222,8 +222,8 @@ class MART:
         return loss
 
 
-class PGD_ZE2:
-    """PGD with ZE2 relearning (our method)."""
+class PGD_Relearning:
+    """PGD with Relearning relearning (our method)."""
 
     def __init__(self, num_samples=50000, targets=None, num_classes=10, gamma=0.5,
                  momentum=0.9, es=90, step_size=0.003, epsilon=0.031,
@@ -287,8 +287,8 @@ class PGD_ZE2:
         self.soft_labels_end = label
 
 
-class TRADES_ZE2:
-    """TRADES with ZE2 relearning (our method)."""
+class TRADES_Relearning:
+    """TRADES with Relearning relearning (our method)."""
 
     def __init__(self, num_samples=50000, targets=None, num_classes=10, gamma=0.5,
                  momentum=0.9, es=90, step_size=0.003, epsilon=0.031,
@@ -357,8 +357,8 @@ class TRADES_ZE2:
     def load_label(self, label):
         self.soft_labels_end = label
 
-class MART_ZE2:
-    """MART with ZE2 relearning (our method)."""
+class MART_Relearning:
+    """MART with Relearning relearning (our method)."""
 
     def __init__(self, num_samples=50000, targets=None, num_classes=10, gamma=0.5,
                  momentum=0.9, es=90, step_size=0.003, epsilon=0.031,

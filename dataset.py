@@ -10,7 +10,7 @@ class _IndexedMixin:
 
     Standard torchvision datasets return (img, target). This mixin extends
     them to return (img, target, index) so that loss functions can maintain
-    per-sample state (e.g. soft labels for ZE2 / temporal ensembling).
+    per-sample state (e.g. soft labels for Relearning / temporal ensembling).
     """
 
     def _to_pil(self, img):

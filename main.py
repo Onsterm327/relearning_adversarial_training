@@ -12,7 +12,7 @@ from torch.optim import lr_scheduler
 import torchvision.transforms as transforms
 
 from models import wideresnetwithswish, ResNet18
-from loss import PGD, PGD_ZE2, PGD_TE, TRADES, TRADES_ZE2, MART, MART_ZE2
+from loss import PGD, PGD_Relearning, PGD_TE, TRADES, TRADES_Relearning, MART, MART_Relearning
 from dataset import CIFAR10, CIFAR100, SVHN
 
 os.environ['CUDA_VISIBLE_DEVICES'] = '0'
@@ -267,8 +267,8 @@ def build_criterion(args):
                       epsilon=args.epsilon, perturb_steps=args.num_steps,
                       norm=args.norm, es=args.start_es)
 
-    elif args.loss_type == 'at_ze2':
-        return PGD_ZE2(num_samples=len(ds), targets=ds.targets,
+    elif args.loss_type == 'at_relearning':
+        return PGD_Relearning(num_samples=len(ds), targets=ds.targets,
                        num_classes=nc, gamma=args.gamma,
                        momentum=args.te_alpha, step_size=args.step_size,
                        epsilon=args.epsilon, perturb_steps=args.num_steps,
@@ -280,8 +280,8 @@ def build_criterion(args):
                       epsilon=args.epsilon, perturb_steps=args.num_steps,
                       norm=args.norm, es=args.start_es, beta=args.beta)
 
-    elif args.loss_type == 'trades_ze2':
-        return TRADES_ZE2(num_samples=len(ds), targets=ds.targets,
+    elif args.loss_type == 'trades_relearning':
+        return TRADES_Relearning(num_samples=len(ds), targets=ds.targets,
                           num_classes=nc, gamma=args.gamma,
                           momentum=args.te_alpha, step_size=args.step_size,
                           epsilon=args.epsilon, perturb_steps=args.num_steps,
@@ -293,8 +293,8 @@ def build_criterion(args):
                     epsilon=args.epsilon, perturb_steps=args.num_steps,
                     norm=args.norm, es=args.start_es, beta=args.beta)
 
-    elif args.loss_type == 'mart_ze2':
-        return MART_ZE2(num_samples=len(ds), targets=ds.targets,
+    elif args.loss_type == 'mart_relearning':
+        return MART_Relearning(num_samples=len(ds), targets=ds.targets,
                         num_classes=nc, gamma=args.gamma,
                         momentum=args.te_alpha, step_size=args.step_size,
                         epsilon=args.epsilon, perturb_steps=args.num_steps,
@@ -312,9 +312,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Adversarial Training with Relearning')
 
     # Loss / training strategy
-    parser.add_argument('--loss-type', type=str, default='at_ze2',
-                        choices=['at', 'trades', 'at_ze2', 'at_te',
-                                 'mart', 'mart_ze2'],
+    parser.add_argument('--loss-type', type=str, default='at_relearning',
+                        choices=['at', 'trades', 'at_relearning', 'at_te',
+                                 'mart', 'mart_relearning'],
                         help='loss type for training')
 
     # Model & dataset
@@ -356,7 +356,7 @@ if __name__ == "__main__":
     parser.add_argument('--te-alpha', default=0.9, type=float,
                         help='momentum term for self-adaptive training')
     parser.add_argument('--gamma', default=0.5, type=float,
-                        help='gamma for ZE2 merging')
+                        help='gamma for Relearning merging')
     parser.add_argument('--start-es', default=90, type=int,
                         help='start epoch of relearning')
     parser.add_argument('--end-es', default=150, type=int,
@@ -369,7 +369,7 @@ if __name__ == "__main__":
     parser.add_argument('--log-interval', type=int, default=100,
                         help='batches between training log lines')
     parser.add_argument('--model-dir',
-                        default='./model-cifar-resnet18_at_ze2_wa_b128_lr01_e300_additional',
+                        default='./model-cifar-resnet18_at_relearning_wa_b128_lr01_e300_additional',
                         help='directory for saving checkpoints')
     parser.add_argument('--save-freq', '-s', default=1, type=int,
                         help='checkpoint save frequency')
